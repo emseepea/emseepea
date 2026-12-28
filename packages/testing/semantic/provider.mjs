@@ -452,6 +452,41 @@ export async function runModel(provider, prompt, directory, signal) {
     : parseClaudeEvents(execution.stdout, execution.code, execution.providerFailureCategory);
 }
 
+// Code Mode emits an exec envelope even for local computation. Its tool effects
+// are separate native events, which must still pass the usual MCP checks.
+function codexExecEnvelopes(events, advertised) {
+  const envelopes = new Set();
+  if (!events.some(({ item }) => item?.type === "tool_call")) return envelopes;
+
+  const seen = new Set();
+  const pending = new Map();
+  let inTurn = false;
+  for (const { type, item } of events) {
+    if (type === "turn.started") inTurn = true;
+    if (type === "turn.completed") inTurn = false;
+    if (type !== "item.started" && type !== "item.completed") continue;
+    if (item?.type === "agent_message" || item?.type === "reasoning") continue;
+    const isExec = advertised.size > 0 && item?.type === "tool_call" && item.tool === "exec"
+      && Object.keys(item).length === 3;
+    if (!inTurn || (!isExec && item?.type !== "mcp_tool_call")
+      || typeof item.id !== "string" || !item.id.trim()) throw forbiddenItemError([item]);
+    if (type === "item.started") {
+      if (seen.has(item.id)) throw forbiddenItemError([item]);
+      seen.add(item.id);
+      pending.set(item.id, item);
+      continue;
+    }
+    const start = pending.get(item.id);
+    if (!start || start.type !== item.type || start.tool !== item.tool || start.server !== item.server) {
+      throw forbiddenItemError([item]);
+    }
+    pending.delete(item.id);
+    if (isExec) envelopes.add(item);
+  }
+  if (pending.size) throw forbiddenItemError([...pending.values()]);
+  return envelopes;
+}
+
 export function parseCodexEvents(stdout, advertisedTools, expectedThreadId, processExitCode = 0,
   selectedModel = "test-model", secrets = [], providerFailureCategory, resourceCatalogue) {
   let events;
@@ -492,7 +527,9 @@ export function parseCodexEvents(stdout, advertisedTools, expectedThreadId, proc
   if (resourceCatalogue) assertResourceHelperCollisions(advertisedTools);
   const advertised = new Set(advertisedTools.map(({ name }) => name));
   const completed = events.filter(({ type }) => type === "item.completed").map(({ item }) => item);
-  const forbidden = completed.filter((item) => !["agent_message", "reasoning", "mcp_tool_call"].includes(item?.type));
+  const envelopes = codexExecEnvelopes(events, advertised);
+  const forbidden = completed.filter((item) => !envelopes.has(item)
+    && !["agent_message", "reasoning", "mcp_tool_call"].includes(item?.type));
   if (forbidden.length) throw forbiddenItemError(forbidden);
   const toolItems = completed.filter(({ type }) => type === "mcp_tool_call");
   const terminalAnswerIndex = completed.findLastIndex(({ type }) => type === "agent_message");

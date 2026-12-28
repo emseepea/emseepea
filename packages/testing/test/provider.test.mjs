@@ -347,6 +347,42 @@ test("requires exact judge JSON", () => {
   );
 });
 
+test("Codex Code Mode pairs only wrap native activity in tool-enabled conversations", () => {
+  const tools = [{ name: "get-pea" }];
+  const exec = { type: "tool_call", tool: "exec", id: "wrapper" };
+  const start = { type: "item.started", item: exec };
+  const end = { type: "item.completed", item: exec };
+  const call = { type: "mcp_tool_call", id: "call", server: "emseepea_eval",
+    tool: "get-pea", arguments: {}, status: "completed", result: { content: [] } };
+  const native = { type: "item.completed", item: call };
+  const turn = (...items) => [
+    { type: "thread.started", thread_id: "thread" },
+    { type: "turn.started" },
+    ...items,
+    { type: "item.completed", item: { type: "agent_message", text: "Answer" } },
+    { type: "turn.completed" },
+  ];
+  const wrapped = turn(start, { type: "item.started", item: { ...call, status: "in_progress" } }, native, end);
+  assert.deepEqual(parseCodexEvents(wrapped, tools, "thread"), parseCodexEvents(turn(native), tools, "thread"));
+  assert.deepEqual(parseCodexEvents(turn(start, end), tools).calls, []);
+  assert.throws(() => parseCodexEvents(turn(start, end), []), /forbidden tool/);
+  for (const change of [{ server: "foreign" }, { tool: "unadvertised" }, { type: "command_execution" }]) {
+    const item = { ...call, ...change };
+    assert.throws(() => parseCodexEvents(turn(start,
+      { type: "item.started", item }, { type: "item.completed", item }, end), tools), /forbidden tool/);
+  }
+  assert.throws(() => parseCodexEvents(turn(start, { type: "item.started", item: call },
+    { ...native, item: { ...call, status: "failed", result: null } }, end), tools), /failed MCP tool call/);
+  for (const items of [
+    [start], [end], [end, start], [start, end, start, end],
+    [start, { ...end, item: { ...exec, id: "another" } }],
+    [start, { ...end, item: { ...exec, command: "hidden" } }],
+    [start, { ...end, item: { ...exec, tool: "exec_command" } }],
+    [start, { type: "item.started", item: call }, end],
+    [start, { type: "item.completed", item: { type: "command_execution" } }, end],
+  ]) assert.throws(() => parseCodexEvents(turn(...items), tools), /forbidden tool/);
+});
+
 test("Codex events retain native MCP calls and require a complete resumable turn", () => {
   const events = [
     { type: "thread.started", thread_id: "thread-1" },

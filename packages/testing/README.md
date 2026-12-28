@@ -196,6 +196,12 @@ Native-client events are authoritative for the tools that were actually used:
 a turn is accepted only when every application MCP call belongs to the
 configured test server and its expected tools.
 
+In tool-enabled conversations the runner recognizes paired Codex Code Mode
+`exec` events. These wrappers do not count as application calls. Each nested
+MCP call must have matching start and completion events and pass the same
+server, tool, and result checks as a direct call. Shell execution, unpaired
+wrappers, and wrappers in tool-free turns fail qualification.
+
 With resource capture left off, Codex may make its two built-in resource-discovery calls through the CLI's
 `codex` server. The runner accepts them only when their native results prove the
 resource and template inventories are empty, and excludes them from application
