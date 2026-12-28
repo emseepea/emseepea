@@ -54,3 +54,13 @@ test("the same template composes protected access and observability", async (t) 
   assert.equal(result.structuredContent.name, "Harbour Gem");
   assert.ok(events.some(({ capability }) => capability === "get-pea-variety"));
 });
+
+test("protected discovery keeps hidden tools out of session instructions", async (t) => {
+  const running = await startEmseepea(t, await createToolServer({
+    access: { access: "protected", requiredScopes: ["varieties:read"] },
+    authentication: insecureTestAuthentication(["other:read"]),
+  }));
+  const client = await running.connect("test-token");
+  assert.deepEqual((await client.listTools()).tools, []);
+  assert.doesNotMatch(client.getInstructions() ?? "", /get-pea-variety/);
+});

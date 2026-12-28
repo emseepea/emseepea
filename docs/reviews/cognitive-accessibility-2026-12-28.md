@@ -21,3 +21,15 @@ checks from pending publication. No corrections were required.
 | --- | --- |
 | `.changeset/mongodb-driver-update.md` | `627379d8ee1a66b65939fad101e136b11a45bd6b52f79c22a28e8b58fef6f321` |
 | `docs/reviews/current-release-readiness.md` | `ab29714bda9b38ac4c3db0a258a28caf2e4d9b7d19f76a80549b63baebf3aef9` |
+
+## Protected tool discovery
+
+The specialist reviewer recorded PASS for the startup instruction, release
+note and revised checklist. The instruction directs clients to their session's
+tools. No corrections were required.
+
+| Reviewed file | SHA-256 |
+| --- | --- |
+| `.changeset/tool-server-discovery.md` | `79e318ebdbfe39ed601339733128ebd8aae1494f22348d92699e55452bce513a` |
+| `docs/reviews/current-release-readiness.md` | `d1da0d91a60dd9b4fcc6c0bc627e8c484b896282ae17f0ccf99173c85bd8c1e7` |
+| `examples/tool-server/src/app.ts` | `51b267ff1c9b1d34e32b6fc7bddbfdfa074be16a647521ba0d9505dbec9f81a2` |

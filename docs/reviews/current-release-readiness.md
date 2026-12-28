@@ -2,7 +2,7 @@
 
 Date: 2026-12-28
 
-## Codex Code Mode and MongoDB starter security update
+## Codex Code Mode and starter updates
 
 Status: **PREPARED**. Publication is pending.
 
@@ -10,6 +10,7 @@ Status: **PREPARED**. Publication is pending.
 
 - `@emseepea/testing@0.26.19`
 - `@emseepea/create-mongodb-backed-server@0.1.40`
+- `@emseepea/create-tool-server@0.1.40`
 
 ## Qualification
 
@@ -26,6 +27,11 @@ trials. Together the scenarios produced 45 passing judge verdicts.
 New MongoDB starter projects use driver 7.10.0. All 10 MongoDB starter
 tests passed locally. The updated lockfile passed `npm audit` with zero
 known vulnerabilities.
+
+The [previous release build](https://github.com/emseepea/emseepea/actions/runs/52281303766)
+failed because the tool starter named a hidden tool in its instructions.
+The starter now directs clients to the tools listed for their session.
+A local regression test reproduced the conflict and passed after the fix.
 
 Before promotion, check the source commit in the
 [Quality workflow runs](https://github.com/emseepea/emseepea/actions/workflows/quality.yml)
