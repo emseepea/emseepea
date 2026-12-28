@@ -2,13 +2,14 @@
 
 Date: 2026-12-28
 
-## Codex Code Mode in semantic tests
+## Codex Code Mode and MongoDB starter security update
 
 Status: **PREPARED**. Publication is pending.
 
 ## Planned packages
 
 - `@emseepea/testing@0.26.19`
+- `@emseepea/create-mongodb-backed-server@0.1.40`
 
 ## Qualification
 
@@ -21,6 +22,10 @@ All 143 testing package checks passed locally. Two synthetic conversations
 also passed with Codex CLI 0.178.0. The read scenario recorded no application
 calls. The four-turn contact scenario recorded 18 MCP calls across three
 trials. Together the scenarios produced 45 passing judge verdicts.
+
+New MongoDB starter projects use driver 7.10.0. All 10 MongoDB starter
+tests passed locally. The updated lockfile passed `npm audit` with zero
+known vulnerabilities.
 
 Before promotion, check the source commit in the
 [Quality workflow runs](https://github.com/emseepea/emseepea/actions/workflows/quality.yml)

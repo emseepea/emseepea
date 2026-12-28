@@ -10,3 +10,14 @@ labeling the local result separately from pending publication.
 | `packages/testing/README.md` | `85d57aaf016887dd44a4dfe1abbd3dcb06877eebc9db99dd2701236cec1672ed` |
 | `.changeset/codex-code-mode-events.md` | `045883328c2d773fb810fdea78e5929abb87071aeed8315aa5cecebc508760d4` |
 | `docs/reviews/current-release-readiness.md` | `3cb663ec1e30aa8fbad37ba87fa566d53292ed45709df4eca8cb70aa4c01542c` |
+
+## MongoDB security update
+
+The specialist reviewer recorded PASS for both files. The release note
+explains how to update existing projects. The checklist separates local
+checks from pending publication. No corrections were required.
+
+| Reviewed file | SHA-256 |
+| --- | --- |
+| `.changeset/mongodb-driver-update.md` | `627379d8ee1a66b65939fad101e136b11a45bd6b52f79c22a28e8b58fef6f321` |
+| `docs/reviews/current-release-readiness.md` | `ab29714bda9b38ac4c3db0a258a28caf2e4d9b7d19f76a80549b63baebf3aef9` |
