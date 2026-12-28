@@ -1,5 +1,11 @@
 # @emseepea/create-mongodb-backed-server
 
+## 0.1.40
+
+### Patch Changes
+
+- [`5dfedf3`](https://github.com/emseepea/emseepea/commit/5dfedf3d2c899832f7ce1f5773ae868ab8e7c5ff) Thanks [@tompahoward-agent](https://github.com/tompahoward-agent)! - New MongoDB starter projects use MongoDB Node.js driver 7.10.0 to address security advisories. Existing projects can update the `mongodb` dependency without regenerating the project.
+
 ## 0.1.39
 
 ### Patch Changes
