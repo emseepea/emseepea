@@ -1,5 +1,11 @@
 # @emseepea/create-tool-server
 
+## 0.1.40
+
+### Patch Changes
+
+- [`25aeae2`](https://github.com/emseepea/emseepea/commit/25aeae2b966596bf3068ba4e39583f414ca5742a) Thanks [@tompahoward-agent](https://github.com/tompahoward-agent)! - New tool starters direct clients to the tools available in their session. The server no longer names a hidden tool in its startup instructions.
+
 ## 0.1.39
 
 ### Patch Changes

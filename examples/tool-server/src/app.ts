@@ -14,7 +14,7 @@ export async function createToolServer(options: ToolServerOptions = {}) {
   return createEmseepea({
     name: "emseepea-tool-server",
     version: "0.0.0",
-    instructions: "Use get-pea-variety for information about a sample pea variety.",
+    instructions: "Check the tools listed for this session before looking up a sample pea variety.",
     ...await discoverCapabilities(new URL("./capabilities/", import.meta.url), access),
     ...extensions,
   });
